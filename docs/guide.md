@@ -1,4 +1,4 @@
-# 轻松解压 1.0 使用指南
+# 轻松解压 1.0 · Mac 使用指南
 
 [返回项目首页](../README.md) · [安装包](https://github.com/wasdhx/QingSongJieYa/releases) · [从源码构建](build.md)
 

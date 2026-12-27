@@ -3,9 +3,9 @@
 </p>
 <h1 align="center">轻松解压 1.0</h1>
 <p align="center">
-  <a href="https://github.com/wasdhx/QingSongJieYa/releases"><strong>下载 Mac 版</strong></a> ·
-  <a href="docs/guide.md">使用指南</a> ·
-  <a href="docs/build.md">从源码构建</a>
+  <a href="https://github.com/wasdhx/QingSongJieYa/releases/download/v1.0/QingSongJieYa-1.0-arm64.dmg"><strong>下载 Mac 版</strong></a> ·
+  <a href="https://github.com/wasdhx/QingSongJieYa/releases/download/v1.0/QingSongJieYa-1.0-Win11-x64.zip"><strong>下载 Windows 版</strong></a> ·
+  <a href="https://github.com/wasdhx/QingSongJieYa/releases/tag/v1.0">发布说明与校验文件</a>
 </p>
 
 从网盘下载的 `旅行相册.删掉我zip`，到底该删哪几个字？**一个都不用删，直接拖进来。**
@@ -14,7 +14,7 @@
 
 ![轻松解压实测成功处理三项任务，包括跨三个文件夹的 7z 分卷、附带两层压缩包的 MP4 和改过后缀的 ZIP](docs/images/results.png)
 
-图中的 `海边日记.mp4` 可以正常播放。视频末尾附了一个 RAR，里面又套了一层 ZIP。一次解压就拿到了字幕和花絮照片，原视频没有改动。
+上图是 Mac 版的实际处理结果。`海边日记.mp4` 可以正常播放。视频末尾附了一个 RAR，里面又套了一层 ZIP。一次解压就拿到了字幕和花絮照片，原视频没有改动。[查看 Windows 版界面](https://github.com/wasdhx/QingSongJieYa/tree/main/windows#界面预览)
 
 ## 主要功能
 
@@ -29,19 +29,28 @@
 | 筛选与整理 | 只保留视频、图片或指定扩展名，也可按内容识别媒体。支持集中存放、去掉多余目录和合并同名层级。 |
 | 本地密码本 | 可填写本批密码、保存常用密码或关联来源文件夹，也能读取文件名、同目录说明和 ZIP 注释中明确标注的密码。 |
 | 进度与重试 | 查看处理阶段、速度和预计剩余时间，支持暂停、继续、取消及仅重试未完成项。 |
-| 原件保护 | 默认保留原件，重名时自动加序号。批量处理时可选择将成功解压并通过检查的原包移到废纸篓。 |
-| 外观与隐私 | 支持深浅外观、网格、远山和自定义背景。文件和密码均在 Mac 本地处理，使用时无需联网或登录。 |
+| 原件保护 | 默认保留原件，重名时自动加序号。Windows 版始终保留原件。Mac 版批量处理时可选择将成功解压并通过检查的原包移到废纸篓。 |
+| 离线使用 | 文件和密码都在本机处理，使用时无需联网、登录或订阅。Mac 版还支持深浅外观、网格、远山和自定义背景。 |
 
-## 安装与使用
+## 下载与使用
 
-适用于搭载 **Apple 芯片的 Mac**，需要 **macOS 14 或更高版本**。1.0 使用本地临时签名，未经 Apple 公证。当前的「压缩」模式仅统计文件数量和大小，暂不创建压缩包。
+| 平台 | 下载 1.0 | 安装方法 |
+| --- | --- | --- |
+| macOS 14 及以上 · Apple 芯片 | [Mac 安装包（DMG）](https://github.com/wasdhx/QingSongJieYa/releases/download/v1.0/QingSongJieYa-1.0-arm64.dmg) | 打开镜像，把「轻松解压」拖到「应用程序」。 |
+| Windows 11 · x64 | [Windows 便携包（ZIP）](https://github.com/wasdhx/QingSongJieYa/releases/download/v1.0/QingSongJieYa-1.0-Win11-x64.zip) | 在资源管理器中选择「全部解压」，保留同级的 `runtime` 文件夹，双击「轻松解压.exe」。 |
 
-1. 从 [GitHub Releases](https://github.com/wasdhx/QingSongJieYa/releases) 下载 `.dmg` 安装包，打开后将「轻松解压」拖到「应用程序」文件夹。
-2. 拖入文件，点「开始解压」。如果拖入的是文件夹，先点「扫描压缩包」，勾选需要的项目。
-3. 完成后点「打开文件夹」查看结果。如果提示缺卷，请先补齐分卷。加密包仍需要正确密码。
+Mac 版使用本地临时签名，未经 Apple 公证。Windows 版未签名，已在 Wine 中测试，尚未在原生 Windows 11 上完成验收。
+
+1. **拖入文件。** 加密包需要正确密码。分卷散落在多个文件夹时，拖入它们共同的上级文件夹。
+2. **确认任务。** Mac 版拖入文件夹后先点「扫描压缩包」，Windows 版会自动扫描。勾选需要的项目，点「开始解压」。
+3. **查看结果。** 点「打开文件夹」查看解出的文件。如有缺卷，请补齐后重新扫描。
+
+两版的压缩功能目前都只统计文件数量和大小，暂不创建压缩包。
+
+[Mac 使用指南](docs/guide.md) · [Mac 构建与测试](docs/build.md) · [Windows 使用指南与源码](https://github.com/wasdhx/QingSongJieYa/tree/main/windows)
 
 ## 问题反馈
 
 使用中遇到问题或有功能建议，欢迎发邮件到 [cnczmo@gmail.com](mailto:cnczmo@gmail.com)。
 
-请尽量附上 macOS 版本、文件后缀、操作步骤和错误提示。截图前请遮住私人信息，无需发送密码或原文件。
+请尽量附上系统版本、文件后缀、操作步骤和错误提示。截图前请遮住私人信息，无需发送密码或原文件。

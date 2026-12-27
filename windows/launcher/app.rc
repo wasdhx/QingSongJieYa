@@ -1,0 +1,26 @@
+// UTF-8 resource definitions for the Windows launcher.
+#pragma code_page(65001)
+1 ICON "app.ico"
+1 24 "app.manifest"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "080404B0"
+    BEGIN
+      VALUE "ProductName", "轻松解压"
+      VALUE "ProductVersion", "1.0"
+      VALUE "FileDescription", "轻松解压 · Windows 11 x64"
+      VALUE "FileVersion", "1.0"
+      VALUE "OriginalFilename", "轻松解压.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0804, 1200
+  END
+END
