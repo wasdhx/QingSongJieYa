@@ -1,0 +1,8 @@
+# Keep the original bytes of third-party licenses checked by fetch-engines.sh.
+vendor/licenses/* -text
+vendor/licenses/7-Zip.txt whitespace=cr-at-eol
+vendor/licenses/LGPL-2.1.txt whitespace=-blank-at-eol
+
+# Preserve the upstream Liquid Glass component sources verbatim.
+Interface/components/liquid-glass/** -text
+Interface/components/liquid-glass/controls/glass/physics.ts whitespace=-blank-at-eof

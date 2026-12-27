@@ -1,0 +1,80 @@
+@import "tailwindcss" source(none);
+@source "./app.tsx";
+@source "./components/liquid-glass";
+@custom-variant dark (&:where(.dark,.dark *));
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color-scheme:light;user-select:none;-webkit-user-select:none;cursor:default;
+  --floor:#f9f9fa;--text:#111113;--dim:#64646c;--rule:rgba(0,0,0,.078);--dot:rgba(0,0,0,.15);--panel:#fff;--fine:#88888f;--soft:#1111}
+.dark{color-scheme:dark;--floor:#131415;--text:#f6f6f7;--dim:#a1a1a8;--rule:rgba(255,255,255,.10);--dot:rgba(255,255,255,.23);--panel:#1e1e20;--fine:#88888f;--soft:#fff1}
+body,html,#root,main{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+html{background:var(--floor);color:var(--text)}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:2px solid #618dff;outline-offset:3px}
+main{position:relative;isolation:isolate;display:grid;grid-template-rows:60px minmax(0,1fr) 73px}
+.wallpaper,.shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;pointer-events:none}
+.wallpaper{max-width:none;width:112%;height:112%;left:-6%;object-position:50% 0}
+.shade{background:linear-gradient(180deg,rgba(4,5,5,.38),rgba(7,8,8,.36) 25%,rgba(7,8,8,.25) 65%,rgba(5,7,6,.5));z-index:-2}
+.photo{--dim:rgba(255,255,255,.83);--rule:rgba(255,255,255,.19);--fine:#dadada}
+.ruling,.grid-lines{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ruling{z-index:-1;--ink:rgba(20,24,34,.105)}
+.dark .ruling{--ink:rgba(255,255,255,.085)}
+.grid-lines{mask-image:radial-gradient(ellipse 63% 67% at 50% 59%,#000 13%,#000a 46%,#0005 76%,#0003 100%)}
+.grid-lines i{position:absolute;display:block;background:var(--ink)}
+.grid-lines .vertical{top:0;bottom:0;width:1px}
+.grid-lines .horizontal{left:0;right:0;height:1px}
+.ruling.quiet .grid-lines{mask-image:radial-gradient(ellipse 70% 56% at center,transparent 43%,#0004 75%,#0002 100%)}
+.guide{position:absolute;top:59px;bottom:72px;border:1px solid var(--rule)}
+.guide i{position:absolute;width:7px;height:7px;border-radius:2px;background:var(--floor);border:1px solid var(--dot)}
+.guide i:nth-child(odd){left:-4px}.guide i:nth-child(even){right:-4px}
+.guide i:nth-child(-n+2){top:-4px}.guide i:nth-child(n+3){bottom:-4px}
+.guide::before,.guide::after{content:"";position:absolute;inset:-60px -1px auto;height:59px;border-inline:1px solid var(--rule);mask-image:linear-gradient(transparent,#000a)}
+.guide::after{inset:auto -1px -73px;height:72px;mask-image:linear-gradient(#000a,transparent)}
+header,footer{display:flex;align-items:center;position:relative}
+header{padding:0 26px;justify-content:flex-end;z-index:3}
+header .modes{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex}
+header:before,footer:before{position:absolute;content:"";height:1px;left:0;right:0;background:var(--rule);mask-image:linear-gradient(90deg,transparent,#000a 21px,transparent 22px,transparent calc(100% - 22px),#000a calc(100% - 21px),transparent);z-index:-2}
+header:before{bottom:0}footer:before{top:0}
+.photo header:before,.photo footer:before{display:none}
+footer{padding:0 33px;justify-content:space-between;gap:14px;z-index:2}
+footer .preferences{display:flex;align-items:center;gap:12px}
+footer .rule{height:20px;width:1px;background:var(--rule);margin:0 8px}
+.blank{display:flex;align-items:center;justify-content:center;position:relative;flex-direction:column;min-height:0}
+/* The central copy occupies the same space at every window size. Feather
+   only the lines underneath it, leaving the two button lenses unobscured. */
+main:not(.photo) .blank:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 268px 94px at 50% calc(50% - 54px),var(--floor) 26%,transparent 100%);
+  opacity:.87
+}
+main:not(.photo) footer:after{
+  content:"";position:absolute;inset:1px 0 0;z-index:-1;pointer-events:none;
+  background:linear-gradient(transparent,var(--floor) 54%,transparent);opacity:.56
+}
+
+h1{font-size:41px;line-height:1.24;letter-spacing:-1.6px;font-weight:650}
+.hint{font-size:15px;color:var(--dim);margin-top:13px;line-height:22px}
+.photo h1,.photo .hint{text-shadow:0 1px 10px #10101042}
+.buttons{display:flex;gap:16px;align-items:center;justify-content:center;position:relative;margin-top:41px}
+
+.footer-pick{font-size:13px;display:flex;align-items:center;gap:9px;padding:9px 6px;font-weight:500;white-space:nowrap}
+.footer-pick:hover{color:var(--dim)}
+.footer-pick svg{width:17px;height:17px}.footer-pick svg:last-child{width:12px;height:12px;color:var(--dim)}
+.mini{font-size:12px;color:var(--dim);display:flex;align-items:center;gap:7px}
+.mini svg{width:16px;height:16px}
+.back{position:absolute;left:92px;display:flex}
+.reset{padding:5px;color:var(--dim);margin-left:-10px}
+.reset svg{width:14px;height:14px}
+.photo .blank{padding-bottom:30px}
+.photo .modes{background:#0008;border-radius:99px}
+.photo .modes b{padding:7px 15px}
+.photo .muted{background:rgba(10,12,14,.72);backdrop-filter:blur(20px)}
+@media(max-height:545px){.buttons{margin-top:39px}}
+@media(max-width:690px){footer{padding:0 22px}header{padding-right:23px}header:before,footer:before{display:none}.footer-pick{font-size:12px;gap:6px}.buttons{gap:10px}h1{font-size:34px}}
+/* Keep the crop stable while softening the photo underneath the controls. */
+.custom .wallpaper{left:0;width:100%;height:100%;object-position:center}
+.custom .shade:not(.muted){
+  -webkit-backdrop-filter:blur(var(--softness));backdrop-filter:blur(var(--softness));
+  background:linear-gradient(180deg,#08090b4d,transparent 23%,transparent 72%,#08090b70),
+    radial-gradient(ellipse 370px 150px at 50% 39%,#05060847,transparent),
+    rgba(5,6,8,var(--dim-level))
+}
+.custom .hint,.custom footer{color:#fff;text-shadow:0 1px 5px #0008}
+.custom h1{text-shadow:0 2px 16px #0005}

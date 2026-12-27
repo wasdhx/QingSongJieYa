@@ -1,0 +1,15 @@
+本程序调用以下两个独立的命令行程序，随附上游许可及第三方声明。
+
+Ziplark 0.7.0 (macOS arm64)
+Copyright (c) 2026 doaipm
+主程序采用 MIT 许可。有关 UnRAR 使用限制和其他组件，请参阅
+Ziplark.txt 和 Ziplark-Third-Party.md。
+源代码 https://github.com/zhitongblog/ziplark/tree/v0.7.0
+发布页 https://github.com/zhitongblog/ziplark/releases/tag/v0.7.0
+
+7-Zip 26.06 (7zz, macOS arm64)
+Copyright (C) 1999-2026 Igor Pavlov
+大部分代码采用 GNU LGPL 2.1 或更新版本。部分代码另有 unRAR 限制，
+部分代码采用 BSD 许可。完整声明见 7-Zip.txt 和 LGPL-2.1.txt。
+源代码 https://github.com/ip7z/7zip/tree/26.06
+发布页 https://github.com/ip7z/7zip/releases/tag/26.06

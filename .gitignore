@@ -1,0 +1,23 @@
+# macOS and local development
+.DS_Store
+._*
+__pycache__/
+*.pyc
+*.xcuserstate
+xcuserdata/
+
+# Build output and downloaded executables
+/*.app/
+/.build/
+/.build.*/
+/dist/
+/vendor/bin/
+/vendor/.fetch.*/
+
+# Local sample folders and extracted files
+/试用样例/
+/跨文件夹分卷（密码2468）/
+
+# Local password book, including copies made for backup
+passwords.enc
+passwords.key
